@@ -60,7 +60,8 @@ table.panes{width:100%;border-collapse:collapse;font-size:15px}
 </style>
 </head>
 <body>
-<script src="p.js"></script>
+<!-- the profile pictures, fetched fresh at least every hour so new pictures reach the phones -->
+<script>document.write('<script src="p.js?h=' + Math.floor(Date.now() / 36e5) + '"><\/script>');</script>
 <main class="tag" id="app"><div class="err">جاري فتح بيانات الشباك…</div></main>
 <script>
 {
