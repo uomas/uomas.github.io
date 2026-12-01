@@ -215,8 +215,32 @@ function decode(h){
   return {p:f[1], r:f[2], u:[u1, u2], y:f[4], w:f[5], h:f[6], c:f[7], units, k:k(f[9]), g:f[10], panes, l:f[12]};
 }
 
+// o1~code~profile~name~length cm~colour~date~where from (an offcut in the store)
+function showOffcut(h){
+  const f = h.split("~").map(x => decodeURIComponent(x));
+  const [_, code, prof, name, cm, color, date, src] = f;
+  document.getElementById("app").innerHTML = `
+  <header>
+    <div class="brand"><svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="12" fill="#0b1f33" stroke="#ffffff33"/><rect x="13" y="13" width="38" height="38" rx="2" fill="#c9d1da"/><rect x="17" y="17" width="14" height="30" fill="#5fa6d4"/><rect x="33" y="17" width="14" height="30" fill="#5fa6d4"/><rect x="13" y="49" width="38" height="3" fill="#e2a72e"/></svg>
+      <b>UOMAS</b><span>باقي في المخزن</span></div>
+    <div class="hero"><div><div class="ref">${esc(code)}</div></div>
+      <div class="size"><b>${esc(cm)}</b><small>سم · الطول</small></div></div>
+    <div class="shape">${esc(name || "قطاع")} · ${esc(prof)}</div>
+  </header>
+  <section><h2>القطاع</h2><div class="profiles"><div class="prof">${pic("o", prof)}<span>${esc(name || "قطاع")}</span><b>${esc(prof)}</b></div></div></section>
+  <section><div class="facts">
+    <div class="fact"><small>اللون</small><b>${esc(color || "من غير لون")}</b></div>
+    <div class="fact"><small>الطول</small><b class="ltr">${esc(cm)} سم</b></div>
+    <div class="fact"><small>اتحط في المخزن</small><b class="ltr">${esc(date || "")}</b></div>
+    ${src ? `<div class="fact"><small>من تقرير التقطيع</small><b class="ltr">${esc(src)}</b></div>` : ""}
+  </div></section>
+  <div class="note">يوماس — ألومنيوم وزجاج وواجهات</div>`;
+}
+
 const h = location.hash.slice(1);
-if (!h || h.length < 10) show(SAMPLE, true);
+if (h.startsWith("o1~")) { try { showOffcut(h); } catch (e) {
+  document.getElementById("app").innerHTML = '<div class="err">الكود ده مش مقروء. امسح الملصق تاني.</div>'; } }
+else if (!h || h.length < 10) show(SAMPLE, true);
 else { try { show(decode(h), false); } catch (e) {
   document.getElementById("app").innerHTML = '<div class="err">الكود ده مش مقروء. امسح الملصق تاني.</div>'; } }
 }
